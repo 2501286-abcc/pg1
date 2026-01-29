@@ -1,0 +1,400 @@
+/* ===== ナビゲーション ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0, 20, 40, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ナビリンク */
+.nav a {
+  color: #e0f4ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  padding: 8px 14px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* ホバー時 */
+.nav a:hover {
+  color: #ffffff;
+}
+
+/* 下線アニメーション */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: #7dd3fc;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ナビ分の余白 */
+body {
+  padding-top: 60px;
+}
+.nav a.active {
+  color: #7dd3fc;
+}
+/* ===== 生物ページ専用 ===== */
+.animal-page {
+  background: linear-gradient(#012a4a, #000814);
+}
+
+.animal-container {
+  max-width: 900px;
+  margin: 80px auto;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  padding: 20px;
+}
+
+.animal-container img {
+  width: 45%;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.animal-info {
+  width: 55%;
+}
+
+.animal-info h1 {
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.animal-info .depth {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+.hero {
+  height: 100vh;
+  background-image: url("image/sea-3255634.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* 文字を確実に前面へ */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 40, 80, 0.25);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #eaf6ff;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  letter-spacing: 0.25em;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+/* ===== 深さゾーンページ ===== */
+.zones-page {
+  background: linear-gradient(#4fc3f7, #000814);
+  color: #eaf6ff;
+}
+
+.page-header {
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+
+.page-header h1 {
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+}
+
+.zones-container {
+  max-width: 900px;
+  margin: 0 auto 100px;
+  padding: 20px;
+  display: grid;
+  gap: 30px;
+}
+
+/* ゾーンカード */
+.zone {
+  display: block;
+  padding: 30px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.zone:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.zone h2 {
+  margin-bottom: 5px;
+  letter-spacing: 0.15em;
+}
+
+.zone .depth {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+/* 深さごとの色 */
+.zone-surface {
+  background: linear-gradient(#6fd3ff, #0288d1);
+}
+
+.zone-mid {
+  background: linear-gradient(#023e8a, #012a4a);
+}
+
+.zone-deep {
+  background: linear-gradient(#001845, #000814);
+}
+
+.zone-abyss {
+  background: linear-gradient(#000814, #000000);
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .zones-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== ギャラリーページ ===== */
+.gallery-page {
+  background: linear-gradient(#012a4a, #000814);
+  color: #eaf6ff;
+}
+
+.gallery-container {
+  max-width: 1100px;
+  margin: 0 auto 120px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+/* ギャラリーカード */
+.gallery-item {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+/* 画像 */
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* 名前表示 */
+.gallery-item span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 10, 20, 0.6);
+  text-align: center;
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+}
+
+/* ホバーで明るく */
+.gallery-item:hover span {
+  background: rgba(0, 20, 40, 0.8);
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .gallery-item img {
+    height: 200px;
+  }
+}
+/* ===== 魚ページ ===== */
+.fish-page {
+  color: #eaf6ff;
+  min-height: 100vh;
+}
+
+/* 深さごとの背景 */
+.fish-page.surface {
+  background: linear-gradient(#6fd3ff, #0288d1);
+}
+
+.fish-page.mid {
+  background: linear-gradient(#023e8a, #012a4a);
+}
+
+.fish-page.deep {
+  background: linear-gradient(#001845, #000814);
+}
+
+.fish-page.abyss {
+  background: linear-gradient(#000814, #000000);
+}
+
+/* ヘッダー */
+.fish-header {
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+
+.fish-header h1 {
+  letter-spacing: 0.2em;
+}
+
+.latin {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* 中身 */
+.fish-container {
+  max-width: 1000px;
+  margin: 0 auto 120px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* 画像 */
+.fish-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+/* 説明 */
+.fish-info h2 {
+  margin-top: 0;
+  letter-spacing: 0.15em;
+}
+
+.fish-info p {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* スマホ */
+@media (max-width: 768px) {
+  .fish-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== クラゲ発光エフェクト ===== */
+.jellyfish .fish-image img {
+  filter: brightness(1.2);
+  animation: jellyGlow 4s ease-in-out infinite;
+  box-shadow:
+    0 0 20px rgba(120, 200, 255, 0.4),
+    0 0 40px rgba(120, 200, 255, 0.3),
+    0 0 80px rgba(120, 200, 255, 0.2);
+}
+
+@keyframes jellyGlow {
+  0% {
+    filter: brightness(1.1);
+    box-shadow:
+      0 0 15px rgba(120, 200, 255, 0.3),
+      0 0 30px rgba(120, 200, 255, 0.2),
+      0 0 60px rgba(120, 200, 255, 0.1);
+  }
+  50% {
+    filter: brightness(1.4);
+    box-shadow:
+      0 0 30px rgba(160, 220, 255, 0.6),
+      0 0 60px rgba(160, 220, 255, 0.4),
+      0 0 120px rgba(160, 220, 255, 0.3);
+  }
+  100% {
+    filter: brightness(1.1);
+    box-shadow:
+      0 0 15px rgba(120, 200, 255, 0.3),
+      0 0 30px rgba(120, 200, 255, 0.2),
+      0 0 60px rgba(120, 200, 255, 0.1);
+  }
+}
+/* 泡コンテナ */
+#bubble-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* 泡 */
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(200, 230, 255, 0.7);
+  animation: rise linear forwards;
+}
+
+/* 上昇アニメーション */
+@keyframes rise {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
